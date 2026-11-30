@@ -10,8 +10,6 @@ export function init() {
   if (!section) return;
   const scroller = section.querySelector('.rack-scroller');
   const track = section.querySelector('.rack-track');
-  const kindEl = section.querySelector('.rack-kind');
-  const nameEl = section.querySelector('.rack-name');
   const prevBtn = section.querySelector('[data-rack-prev]');
   const nextBtn = section.querySelector('[data-rack-next]');
   const bar = section.querySelector('.rack-progress span');
@@ -46,8 +44,6 @@ export function init() {
       void li.offsetWidth; // restart the swing
       li.classList.add('is-swinging');
     }
-    kindEl.textContent = rackItems[i].kind;
-    nameEl.textContent = rackItems[i].name;
   }
 
   // Where the scroller must sit to center item i once it has opened (widths are still animating,

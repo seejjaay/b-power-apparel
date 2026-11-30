@@ -216,14 +216,6 @@
   text-align: center;
   margin-top: 14px;
 }
-.rack-kind {
-  color: var(--ivory-dim);
-  font-size: 0.95rem;
-}
-.rack-name {
-  margin-top: 4px;
-  font-size: var(--step-2);
-}
 .rack-foot .btn {
   margin-top: 22px;
 }
