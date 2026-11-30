@@ -1,0 +1,222 @@
+/* ---------- The B-Power standard: full-width cards that slide up and stack ---------- */
+.standard {
+  background: var(--onyx);
+}
+.standard-head {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+  padding-block: clamp(88px, 11vw, 150px) clamp(44px, 6vw, 80px);
+}
+.standard-title {
+  font-size: var(--step-5);
+  max-width: 12ch;
+}
+.standard-sub {
+  max-width: 44ch;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--ivory-dim);
+}
+
+.stack {
+  position: relative;
+}
+
+/* Each card sticks a little lower than the last (18px), so the ones underneath show as a stack of tabs.
+   Keep 18px in step with STEP in src/sections/standard.js. */
+.pillar {
+  --bg: var(--gold);
+  --ink: var(--onyx);
+  --soft: color-mix(in oklab, var(--ink) 28%, transparent);
+  position: sticky;
+  top: calc(var(--i) * 18px);
+  display: grid;
+  min-height: max(100svh, 640px);
+  border-radius: 40px 40px 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 -28px 70px rgb(0 0 0 / 0.38);
+  overflow: clip;
+}
+.pillar[data-tone='ivory'] {
+  --bg: #f3eee4;
+  --ink: #14110b;
+}
+.pillar[data-tone='espresso'] {
+  --bg: #1d150c;
+  --ink: #f3eee4;
+  --soft: rgb(242 183 5 / 0.34);
+}
+.pillar[data-tone='bronze'] {
+  --bg: #8a5523;
+  --ink: #f7efe2;
+}
+/* the card underneath darkens as the next one slides over it */
+.pillar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc(var(--cover, 0) * 0.5);
+  pointer-events: none;
+}
+
+.pillar-inner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(110px, 14vh, 150px) clamp(72px, 10vh, 110px);
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--cover, 0) * 0.05));
+  will-change: transform;
+}
+
+/* a sewn seam round the card, stitched in as the card arrives */
+.stitch {
+  position: absolute;
+  inset: 20px;
+  border: 2px dashed var(--soft);
+  border-radius: 26px 26px 0 0;
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.8s var(--ease) 0.2s;
+}
+.pillar.is-in .stitch,
+html:not(.js) .stitch {
+  clip-path: inset(0 0 0 0);
+}
+
+.ghost {
+  position: absolute;
+  right: clamp(10px, 3vw, 48px);
+  bottom: -0.14em;
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 26vw, 26rem);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--soft);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pillar-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 6vw, 110px);
+  align-items: end;
+}
+.pillar-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.pillar-icon svg {
+  width: 30px;
+  height: 30px;
+}
+.pillar-title {
+  margin-top: clamp(22px, 3vw, 36px);
+  font-size: clamp(2.6rem, 1.1rem + 5.4vw, 6.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  max-width: 12ch;
+}
+.pillar[data-tone='espresso'] .pillar-title {
+  background: var(--gilt);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+.pillar-text {
+  max-width: 40ch;
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+.pillar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.pillar-chips li {
+  padding: 0.7em 1.15em 0.5em;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.2;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+/* content rises into place when its card arrives */
+html.js .rise {
+  opacity: 0;
+  transform: translateY(64px);
+  transition:
+    opacity 0.9s var(--ease) calc(var(--d, 0) * 120ms + 180ms),
+    transform 1.2s var(--ease) calc(var(--d, 0) * 120ms + 180ms);
+}
+html.js .pillar.is-in .rise {
+  opacity: 1;
+  transform: none;
+}
+html.js .ghost {
+  opacity: 0;
+  transform: translateY(80px);
+  transition:
+    opacity 1.4s var(--ease) 0.5s,
+    transform 1.6s var(--ease) 0.5s;
+}
+html.js .pillar.is-in .ghost {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 860px) {
+  .pillar {
+    min-height: max(100svh, 600px);
+    border-radius: 28px 28px 0 0;
+  }
+  .pillar-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .pillar-inner {
+    align-items: start;
+    padding-block: 104px 64px;
+  }
+  .pillar-icon {
+    width: 56px;
+    height: 56px;
+  }
+  .stitch {
+    inset: 12px;
+  }
+  .ghost {
+    font-size: clamp(6rem, 34vw, 10rem);
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillar-inner {
+    transform: none;
+  }
+  html.js .rise,
+  html.js .ghost {
+    opacity: 1;
+    transform: none;
+  }
+  .stitch {
+    clip-path: none;
+  }
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460">
+  <defs>
+    <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".3"/>
+      <stop offset=".2" stop-color="#000" stop-opacity=".05"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".07"/>
+      <stop offset=".8" stop-color="#000" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".34"/>
+    </linearGradient>
+    <linearGradient id="sv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".1"/>
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+  <clipPath id="body"><path d="M152 46 Q200 92 248 46 L314 66 L390 146 L346 188 L318 160 L322 440 Q200 452 78 440 L82 160 L54 188 L10 146 L86 66 Z"/></clipPath>
+  <g clip-path="url(#body)">
+      <rect width="400" height="460" fill="#14213F"/>
+      <path d="M-20 330 C120 300 260 180 420 40 L420 150 C280 250 140 360 -20 440 Z" fill="#F2B705"/>
+      <path d="M-20 480 C140 430 300 340 420 270 L420 480 Z" fill="#F2B705" opacity=".88"/>
+      <path d="M-20 296 C120 266 260 146 420 6" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".5"/><path d="M-20 287 C120 257 260 137 420 -3" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".5"/><path d="M-20 278 C120 248 260 128 420 -12" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".5"/><path d="M-20 269 C120 239 260 119 420 -21" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".5"/><path d="M-20 260 C120 230 260 110 420 -30" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".5"/><path d="M-20 251 C120 221 260 101 420 -39" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".5"/><path d="M-20 242 C120 212 260 92 420 -48" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".5"/>
+      <path d="M-20 362 C130 322 270 212 420 102" stroke="#FFFFFF" stroke-width="6" fill="none"/>
+      <text x="200" y="196" text-anchor="middle" font-family="Arial Black, Impact, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="38" letter-spacing="1" fill="#FFFFFF" stroke="#F2B705" stroke-width="4" paint-order="stroke" stroke-linejoin="round">B-POWER</text>
+      <text x="200" y="292" text-anchor="middle" font-family="Arial Black, Impact, Helvetica, sans-serif" font-weight="900" font-size="84" fill="#FFFFFF" stroke="#F2B705" stroke-width="5" paint-order="stroke">7</text>
+  <rect width="400" height="460" fill="url(#sh)"/>
+  <rect width="400" height="460" fill="url(#sv)"/>
+  <path d="M128 250 Q150 330 138 440" stroke="#000" stroke-opacity=".035" stroke-width="34" fill="none" stroke-linecap="round"/>
+  <path d="M276 260 Q256 340 268 440" stroke="#000" stroke-opacity=".03" stroke-width="28" fill="none" stroke-linecap="round"/></g>
+        <path d="M152 46 Q200 58 248 46 Q200 92 152 46 Z" fill="#0A1122"/>
+        <path d="M152 46 Q200 92 248 46" fill="none" stroke="#F2B705" stroke-width="9" stroke-linecap="round"/>
+        <path d="M18 137 L62 179" fill="none" stroke="#3A3326" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><path d="M382 137 L338 179" fill="none" stroke="#3A3326" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/><path d="M84 428 Q200 440 316 428" fill="none" stroke="#3A3326" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <path d="M152 46 Q200 92 248 46 L314 66 L390 146 L346 188 L318 160 L322 440 Q200 452 78 440 L82 160 L54 188 L10 146 L86 66 Z" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

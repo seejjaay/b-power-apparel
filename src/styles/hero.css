@@ -1,0 +1,334 @@
+.hero {
+  padding: 12px;
+}
+.hero-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: max(680px, calc(100svh - 24px));
+  padding: 116px clamp(20px, 3.6vw, 56px) 28px;
+  border-radius: 28px;
+  color: var(--hero-ink);
+  background:
+    radial-gradient(60% 55% at 50% 44%, color-mix(in oklab, var(--hero-bg), #fff 16%) 0%, transparent 70%),
+    radial-gradient(120% 100% at 50% 50%, var(--hero-bg) 45%, color-mix(in oklab, var(--hero-bg), #000 30%) 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 0.82fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'ctrl  stage detail'
+    'copy  stage detail';
+  column-gap: clamp(16px, 3vw, 48px);
+  row-gap: 24px;
+}
+
+/* ---- controls (top left) ---- */
+.hero-ctrl {
+  grid-area: ctrl;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-count {
+  margin-left: 10px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hero-count-of {
+  opacity: 0.5;
+  font-size: 0.8em;
+  margin-left: 2px;
+}
+
+/* ---- copy ---- */
+.hero-copy {
+  grid-area: copy;
+  align-self: center;
+  padding-bottom: 40px;
+}
+.hero-title {
+  font-size: clamp(2.5rem, 1.2rem + 3vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  max-width: 12ch;
+}
+.hero-lede {
+  margin-top: 22px;
+  max-width: 34ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  opacity: 0.84;
+}
+.hero-copy .btn {
+  margin-top: 30px;
+  margin-left: 6px;
+}
+.btn-solid {
+  --btn-bg: var(--hero-accent);
+  --btn-ink: var(--hero-accent-ink);
+}
+
+/* ---- stage (Mystique reveal: a blank, the print under the pointer) ---- */
+.hero-stage {
+  grid-area: stage;
+  align-self: center;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.stage-wrap {
+  position: relative;
+  --ar: 0.8696; /* width / height of the current garment photo, set per slide by hero.js */
+  width: min(100%, 470px, calc(62svh * var(--ar)));
+  touch-action: pan-y;
+}
+.stage {
+  --x: 50%;
+  --y: 50%;
+  --r: 0px;
+  --o: 0;
+  --g: 0;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ar);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 28px;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+.stage-art,
+.stage-ghost {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.stage-ghost {
+  pointer-events: none;
+  z-index: 2;
+}
+.layer,
+.stage-ghost img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.layer.reveal {
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    rgb(0 0 0 / calc(var(--o))) 0%,
+    rgb(0 0 0 / calc(var(--o) * (0.88 + 0.12 * var(--g)))) 34%,
+    rgb(0 0 0 / calc(var(--o) * (0.5 + 0.5 * var(--g)))) 62%,
+    rgb(0 0 0 / calc(var(--o) * (0.14 + 0.86 * var(--g)))) 84%,
+    rgb(0 0 0 / calc(var(--o) * var(--g))) 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    rgb(0 0 0 / calc(var(--o))) 0%,
+    rgb(0 0 0 / calc(var(--o) * (0.88 + 0.12 * var(--g)))) 34%,
+    rgb(0 0 0 / calc(var(--o) * (0.5 + 0.5 * var(--g)))) 62%,
+    rgb(0 0 0 / calc(var(--o) * (0.14 + 0.86 * var(--g)))) 84%,
+    rgb(0 0 0 / calc(var(--o) * var(--g))) 100%
+  );
+}
+.stage.is-revealed .layer.reveal {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.stage:focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: 6px;
+}
+.stage-floor {
+  position: absolute;
+  left: 50%;
+  bottom: -5%;
+  width: 72%;
+  height: 9%;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.12) 60%, transparent);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ---- detail (top right) ---- */
+.hero-detail {
+  grid-area: detail;
+  justify-self: end;
+  align-self: start;
+  max-width: 300px;
+  text-align: right;
+}
+.hero-name {
+  font-size: var(--step-3);
+  line-height: 1.02;
+}
+.hero-blurb {
+  margin-top: 16px;
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.84;
+}
+.hero-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+.hero-features li {
+  padding: 0.62em 1em 0.42em;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 32%, transparent);
+}
+
+/* ---- foot ---- */
+.hero-foot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 16px;
+  margin-top: 28px;
+}
+.hero-social {
+  display: flex;
+  gap: 8px;
+}
+.hero-social .icon-btn {
+  width: 40px;
+  height: 40px;
+}
+.hero-social .icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.hero-caption {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  text-align: center;
+  opacity: 0.9;
+}
+.hero-thumbs {
+  justify-self: end;
+  display: flex;
+  gap: 8px;
+}
+.thumb {
+  position: relative;
+  width: 58px;
+  height: 66px;
+  padding: 6px;
+  border: 0;
+  border-radius: 14px;
+  background: color-mix(in oklab, currentColor 9%, transparent);
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease),
+    transform 0.4s var(--ease);
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.thumb:hover {
+  background: color-mix(in oklab, currentColor 18%, transparent);
+  transform: translateY(-2px);
+}
+.thumb[aria-current='true'] {
+  background: color-mix(in oklab, currentColor 20%, transparent);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+/* ---- swap animation hooks ---- */
+.hero-detail > * {
+  will-change: opacity, transform;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'ctrl  stage'
+      'copy  stage'
+      'detail stage';
+  }
+  .hero-detail {
+    justify-self: start;
+    text-align: left;
+  }
+  .hero-features {
+    justify-content: flex-start;
+  }
+  .hero-copy {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 8px;
+  }
+  .hero-card {
+    min-height: 0;
+    padding: 96px 20px 22px;
+    border-radius: 22px;
+  }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'copy' 'stage' 'ctrl' 'detail';
+    row-gap: 22px;
+  }
+  .hero-title {
+    font-size: clamp(2.5rem, 1.2rem + 6.5vw, 3.5rem);
+  }
+  .hero-copy .btn {
+    margin-top: 24px;
+  }
+  .stage-wrap {
+    width: min(82vw, 400px, calc(50svh * var(--ar)));
+    margin-top: 8px;
+  }
+  .hero-ctrl {
+    justify-content: center;
+  }
+  .hero-detail {
+    max-width: none;
+  }
+  .hero-foot {
+    grid-template-columns: 1fr;
+  }
+  .hero-social,
+  .hero-caption {
+    display: none;
+  }
+  .hero-thumbs {
+    justify-self: stretch;
+    justify-content: space-between;
+  }
+  .thumb {
+    flex: 1;
+    max-width: 66px;
+  }
+}

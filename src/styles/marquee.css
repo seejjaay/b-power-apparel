@@ -1,0 +1,50 @@
+/* Brand divider between the video and the standard: one endless line of the mark and the name. */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(13px, 1.4vw, 18px) clamp(9px, 1vw, 13px);
+  background: var(--gold);
+  color: var(--onyx);
+  user-select: none;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 46s linear infinite;
+}
+.marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 30px);
+  padding-right: clamp(16px, 2vw, 30px);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 0.9rem + 1.5vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.marquee-item.is-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--onyx);
+}
+.marquee-mark {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  margin-top: -0.08em;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
