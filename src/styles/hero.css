@@ -54,7 +54,7 @@
   padding-bottom: 40px;
 }
 .hero-title {
-  font-size: clamp(2.5rem, 1.2rem + 3vw, 4.25rem);
+  font-size: clamp(2rem, 1rem + 2.3vw, 3.3rem);
   line-height: 1.02;
   letter-spacing: -0.015em;
   max-width: 12ch;
@@ -300,8 +300,22 @@
     grid-template-areas: 'copy' 'stage' 'ctrl' 'detail';
     row-gap: 22px;
   }
+  /* phones: the intro copy is centred */
+  .hero-copy {
+    text-align: center;
+  }
+  .hero-title,
+  .hero-lede {
+    margin-inline: auto;
+  }
   .hero-title {
-    font-size: clamp(2.5rem, 1.2rem + 6.5vw, 3.5rem);
+    max-width: 13ch;
+  }
+  .hero-copy .btn {
+    margin-left: 0;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 1rem + 5vw, 2.7rem);
   }
   .hero-copy .btn {
     margin-top: 24px;

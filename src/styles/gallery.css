@@ -1,0 +1,109 @@
+/* Photo collage: slanted panels separated by white gaps, beside a block of text. The panel shapes live in
+   gallery-shapes.css (generated). Each photo drifts a little against its panel as the page scrolls. */
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  background: #0f0c08;
+  color: var(--ivory);
+  overflow: hidden;
+}
+.gallery-copy {
+  padding: clamp(72px, 9vw, 130px) clamp(24px, 4vw, 64px) clamp(72px, 9vw, 130px) var(--gutter);
+  max-width: 560px;
+  justify-self: end;
+}
+.gallery-title {
+  font-size: var(--step-4);
+  line-height: 1;
+}
+.gallery-text {
+  margin-top: 26px;
+  max-width: 40ch;
+  font-size: var(--step-0);
+  line-height: 1.65;
+  color: rgb(243 238 228 / 0.82);
+}
+.gallery-copy .btn {
+  margin-top: 34px;
+  margin-left: 6px;
+}
+
+.collage {
+  position: relative;
+  aspect-ratio: 1.05 / 1;
+  background: #fff;
+}
+.shot {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #222;
+}
+.shot img {
+  /* sized to the panel's own bounding box (--bx --by --bw --bh from gallery-shapes.css) plus 7% spare on every
+     side, so the drift never shows an edge */
+  position: absolute;
+  left: calc(var(--bx) - var(--bw) * 0.07);
+  top: calc(var(--by) - var(--bh) * 0.07);
+  width: calc(var(--bw) * 1.14);
+  height: calc(var(--bh) * 1.14);
+  object-fit: cover;
+  object-position: var(--pos, 50% 40%);
+  /* --gp runs -1..1 as the section crosses the screen. Every photo travels the same way, from bottom-left to
+     top-right, by its own --amp (percent of its own size, kept under the 7% spare). */
+  transform: translate3d(calc(var(--gp, 0) * var(--amp, 0) * 1%), calc(var(--gp, 0) * var(--amp, 0) * -1%), 0);
+  will-change: transform;
+}
+
+html.js .shot {
+  opacity: 0;
+  transition: opacity 1s var(--ease) calc(var(--i) * 110ms + 150ms);
+}
+html.js .gallery.is-in .shot {
+  opacity: 1;
+}
+html.js .gallery-copy > * {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 1.1s var(--ease);
+}
+html.js .gallery-copy > :nth-child(2) {
+  transition-delay: 0.12s;
+}
+html.js .gallery-copy > :nth-child(3) {
+  transition-delay: 0.24s;
+}
+html.js .gallery.is-in .gallery-copy > * {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 860px) {
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gallery-copy {
+    max-width: none;
+    justify-self: stretch;
+    padding: 72px var(--gutter) 44px;
+  }
+  .collage {
+    aspect-ratio: 1 / 1.05;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot img {
+    transform: none;
+  }
+  html.js .shot,
+  html.js .gallery-copy > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

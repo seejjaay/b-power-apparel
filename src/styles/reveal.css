@@ -1,0 +1,15 @@
+/* Scroll reveal (see src/sections/reveal.js). Only elements the script has tagged are ever hidden. */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition:
+    opacity 0.9s var(--ease) var(--rd, 0ms),
+    transform 1.15s var(--ease) var(--rd, 0ms) !important;
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+.marquee[data-reveal] {
+  transform: none;
+}
