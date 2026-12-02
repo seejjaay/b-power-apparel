@@ -1,7 +1,7 @@
 // Page-wide scroll reveal. Each section's own pieces (headings, paragraphs, buttons, cards, list rows) fade up one
 // after another as they scroll into view, so a section arrives as a sequence instead of one block.
 // Sections that already run their own entrance (gallery, standard promises, details facts) are left to it.
-// Once an element has landed, its reveal attributes are removed, so hover and other transitions are untouched.
+// It replays whenever an element comes back into view, in either scroll direction.
 import { reducedMotion } from '../lib/motion.js';
 
 // Each entry is one sequence: elements are staggered in the order listed (and in document order within a selector).
@@ -43,24 +43,26 @@ export function init() {
     });
   });
 
-  const done = (el, delay) =>
-    setTimeout(() => {
-      el.removeAttribute('data-reveal');
-      el.classList.remove('is-revealed');
-      el.style.removeProperty('--rd');
-    }, delay + 1400);
-
-  const byEl = new Map(items.map((i) => [i.el, i.delay]));
-  const io = new IntersectionObserver(
+  // Show once enough of an element is on screen; hide again only when it has fully left the viewport, so it can
+  // play again on the way back (from above when scrolling up, from below when scrolling down).
+  const showIO = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        io.unobserve(el);
-        el.classList.add('is-revealed');
-        done(el, byEl.get(el) || 0);
+        if (e.isIntersecting && e.intersectionRatio >= 0.12) e.target.classList.add('is-revealed');
       }),
-    { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+    { threshold: [0, 0.12], rootMargin: '0px 0px -6% 0px' },
   );
-  items.forEach(({ el }) => io.observe(el));
+  const hideIO = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) return;
+        e.target.dataset.side = e.boundingClientRect.top < 0 ? 'above' : 'below';
+        e.target.classList.remove('is-revealed');
+      }),
+    { threshold: 0 },
+  );
+  items.forEach(({ el }) => {
+    showIO.observe(el);
+    hideIO.observe(el);
+  });
 }

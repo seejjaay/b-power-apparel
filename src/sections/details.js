@@ -1,14 +1,8 @@
-// The order details fade up once, when the section scrolls into view.
+// The order details fade up (and again when you scroll back), when the section scrolls into view.
+import { replayOnView } from '../lib/inview.js';
+
 export function init() {
   const section = document.querySelector('.details');
   if (!section) return;
-  new IntersectionObserver(
-    ([e], io) => {
-      if (e.isIntersecting) {
-        section.classList.add('is-in');
-        io.disconnect();
-      }
-    },
-    { threshold: 0.12 },
-  ).observe(section);
+  replayOnView(section, 0.12);
 }

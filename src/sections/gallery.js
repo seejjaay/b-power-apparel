@@ -1,20 +1,13 @@
-// Gallery: the panels and copy fade in once, and while the section is on screen each photo drifts against its
+// Gallery: the panels and copy fade in (and replay when you scroll back), and while the section is on screen each photo drifts against its
 // panel. Scroll writes a single number (--gp, -1..1) onto the section; the CSS turns it into per-panel movement.
 import { reducedMotion } from '../lib/motion.js';
+import { replayOnView } from '../lib/inview.js';
 
 export function init() {
   const section = document.querySelector('.gallery');
   if (!section) return;
 
-  new IntersectionObserver(
-    ([e], io) => {
-      if (e.isIntersecting) {
-        section.classList.add('is-in');
-        io.disconnect();
-      }
-    },
-    { threshold: 0.18 },
-  ).observe(section);
+  replayOnView(section, 0.18);
   if (reducedMotion()) return;
 
   let visible = false;

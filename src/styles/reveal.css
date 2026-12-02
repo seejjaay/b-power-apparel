@@ -4,12 +4,18 @@
   transform: translate3d(0, 34px, 0);
   transition:
     opacity 0.9s var(--ease) var(--rd, 0ms),
-    transform 1.15s var(--ease) var(--rd, 0ms) !important;
+    transform 1.15s var(--ease) var(--rd, 0ms),
+    color 0.3s var(--ease);
+}
+/* coming back into view while scrolling up: arrive from above */
+[data-reveal][data-side='above']:not(.is-revealed) {
+  transform: translate3d(0, -34px, 0);
 }
 [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
 }
-.marquee[data-reveal] {
+.marquee[data-reveal],
+.marquee[data-reveal][data-side='above']:not(.is-revealed) {
   transform: none;
 }
