@@ -17,8 +17,6 @@ const SEQUENCES = [
   // standard + details headings (their cards run their own entrance)
   ['.standard-head .standard-title', '.standard-head .standard-sub'],
   ['.details-head .details-title', '.details-head .details-sub'],
-  // process
-  ['.process-head .process-title', '.process-head p', '.step'],
   // contact
   ['.contact-intro .contact-title', '.contact-intro p', '.contact-intro .btn', '.contact-list li'],
   // footer

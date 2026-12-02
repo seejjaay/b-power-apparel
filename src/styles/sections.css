@@ -133,80 +133,6 @@
   color: rgb(243 238 228 / 0.86);
 }
 
-/* ---------- Process (silver) ---------- */
-.process {
-  padding-block: clamp(88px, 11vw, 160px);
-  background: var(--silver);
-  color: var(--onyx);
-}
-.process-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 32px;
-}
-.process-title {
-  font-size: var(--step-4);
-  max-width: 13ch;
-}
-.process-head p {
-  max-width: 36ch;
-  font-size: 1.0625rem;
-}
-.steps {
-  --dot: 64px;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 28px;
-  margin-top: clamp(56px, 7vw, 88px);
-  counter-reset: step;
-}
-/* The stitch line: sews itself across the steps when the section comes into view. */
-.steps::before {
-  content: '';
-  position: absolute;
-  top: calc(var(--dot) / 2 - 1px);
-  left: calc(var(--dot) / 2);
-  right: calc(10% + 14px);
-  height: 2px;
-  background: repeating-linear-gradient(90deg, var(--onyx) 0 10px, transparent 10px 18px);
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 1.8s var(--ease) 0.2s;
-}
-.steps.is-in::before,
-html:not(.js) .steps::before {
-  clip-path: inset(0 0 0 0);
-}
-.step {
-  position: relative;
-}
-.step-num {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: var(--dot);
-  height: var(--dot);
-  border-radius: 50%;
-  background: var(--onyx);
-  color: var(--gold);
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  line-height: 1;
-  padding-top: 0.1em;
-  box-shadow: 0 0 0 8px var(--silver);
-}
-.step h3 {
-  margin-top: 26px;
-  font-size: var(--step-2);
-}
-.step p {
-  margin-top: 10px;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: rgb(14 12 8 / 0.78);
-}
-
 /* ---------- Contact ---------- */
 .contact {
   padding-block: clamp(96px, 12vw, 170px);
@@ -415,37 +341,6 @@ html:not(.js) .steps::before {
 @media (max-width: 960px) {
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .process-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .steps {
-    --dot: 52px;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 34px;
-  }
-  .steps::before {
-    top: calc(var(--dot) / 2);
-    bottom: 40px;
-    left: calc(var(--dot) / 2 - 1px);
-    right: auto;
-    width: 2px;
-    height: auto;
-    background: repeating-linear-gradient(180deg, var(--onyx) 0 10px, transparent 10px 18px);
-    clip-path: inset(0 0 100% 0);
-  }
-  .step {
-    display: grid;
-    grid-template-columns: var(--dot) 1fr;
-    column-gap: 22px;
-  }
-  .step-num {
-    grid-row: span 2;
-    font-size: 1.35rem;
-  }
-  .step h3 {
-    margin-top: 10px;
   }
   .footer-grid {
     grid-template-columns: 1fr;

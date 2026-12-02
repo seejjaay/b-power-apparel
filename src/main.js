@@ -33,19 +33,4 @@ details.init();
 reveal.init();
 contact.init();
 
-// The process stitch line sews itself in once, when the steps come into view.
-const steps = document.querySelector('.steps');
-if (steps) {
-  const io = new IntersectionObserver(
-    ([e]) => {
-      if (e.isIntersecting) {
-        steps.classList.add('is-in');
-        io.disconnect();
-      }
-    },
-    { threshold: 0.35 },
-  );
-  io.observe(steps);
-}
-
 document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
